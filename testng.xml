@@ -7,7 +7,7 @@
     <parameter name="browser" value="chrome"/>
     
     <classes>
-      <class name="testCases.TC001_AccountRegistrationTest"/>
+      <class name="testCases.E2E_WorkFlow_Test"/>
     </classes>
     	
   </test> <!-- Test -->
