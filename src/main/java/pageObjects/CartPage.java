@@ -1,55 +1,54 @@
 package pageObjects;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
 
-public class CartPage {
-
-    WebDriver driver;
+public class CartPage extends BasePage {
 
     public CartPage(WebDriver driver) {
-        this.driver = driver;
-        PageFactory.initElements(driver, this);
+        super(driver);
     }
 
-    @FindBy(xpath = "//div[contains(@class,'cart')]//h1 | //div[contains(@class,'cart')]//a")
-    WebElement cartProductName;
+    //Product (just check presence)
+    @FindBy(xpath = "//div[contains(@class,'itemContainer')]")
+    WebElement product;
 
-    @FindBy(xpath = "//span[contains(@class,'price')]")
-    WebElement cartProductPrice;
+    //Price
+    @FindBy(xpath = "(//span[contains(text(),'₹')])[1]")
+    WebElement price;
 
-    @FindBy(xpath = "//input[@value='1'] | //span[contains(@class,'qty')]")
-    WebElement quantity;
+    //Place Order button
+    @FindBy(xpath = "//div[contains(text(),'PLACE ORDER')]")
+    WebElement placeOrder;
+    
+    @FindBy(xpath="//div[@class='welcome-header']")
+    WebElement headerWelcome;
 
-    @FindBy(xpath = "//span[contains(text(),'discount') or contains(@class,'discount')]")
-    WebElement discount;
-
-    @FindBy(xpath = "//span[contains(text(),'total') or contains(@class,'total')]")
-    WebElement totalAmount;
-
-    public String getCartProductName() {
-        return cartProductName.getText();
-    }
-
-    public String getCartProductPrice() {
-        return cartProductPrice.getText();
-    }
-
-    public String getQuantity() {
-        return quantity.getText();
-    }
-
-    public boolean isDiscountDisplayed() {
+    //Check product displayed
+    public boolean isProductDisplayed() {
         try {
-            return discount.isDisplayed();
+            waitUtils.waitForVisibility(product);
+            return product.isDisplayed();
         } catch (Exception e) {
             return false;
         }
     }
 
-    public String getTotalAmount() {
-        return totalAmount.getText();
+    //Get price
+    public String getPrice() {
+        waitUtils.waitForVisibility(price);
+        return price.getText();
+    }
+
+    //Click Place Order
+    public void clickPlaceOrder() {
+        waitUtils.waitForClick(placeOrder);
+        placeOrder.click();
+        System.out.println("Clicked Place Order");
+    }
+    
+    public void validateMsg() {
+    	boolean msg = headerWelcome.isDisplayed();
+    	System.out.println(msg);
     }
 }

@@ -2,43 +2,46 @@ package pageObjects;
 
 import java.util.List;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.*;
 
-public class ProductPage {
-
-    WebDriver driver;
+public class ProductPage extends BasePage {
 
     public ProductPage(WebDriver driver) {
-        this.driver = driver;
-        PageFactory.initElements(driver, this);
+        super(driver);
     }
 
-    // all size buttons
-    @FindBy(xpath="//div[@class='size-buttons-size-buttons']//button")
+    @FindBy(xpath = "//div[@class='size-buttons-buttonContainer']//button")
     List<WebElement> sizes;
 
-    @FindBy(xpath="//div[contains(text(),'ADD TO BAG')]")
+    @FindBy(xpath = "//div[contains(@class,'pdp-add-to-bag')]")
     WebElement addToBag;
 
-    @FindBy(xpath="//span[contains(text(),'Bag')]")
+    @FindBy(xpath = "//span[@class='myntraweb-sprite desktop-iconBag sprites-headerBag']")
     WebElement bag;
 
-    // ✅ select size + add to cart
-    public void selectSizeAndAddToCart() {
+ // select first available size
+    public void selectSize() {
+    	
+    	waitUtils.waitForElements(By.xpath("//div[@class='size-buttons-buttonContainer']//button"));
 
-        for(WebElement size : sizes) {
-            if(size.isEnabled()) {
+        for (WebElement size : sizes) {
+
+            if (size.isDisplayed() && size.isEnabled()) {
+
                 size.click();
+                System.out.println("Selected size: " + size.getText());
                 break;
             }
         }
+    }
 
+    public void clickAddToBag() {
+
+        waitUtils.waitForClick(addToBag);
         addToBag.click();
     }
 
-    // 🛒 open cart
     public void openCartPage() {
         bag.click();
     }

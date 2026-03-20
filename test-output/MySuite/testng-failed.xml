@@ -5,13 +5,13 @@
     <parameter name="os" value="Windows"/>
     <parameter name="browser" value="chrome"/>
     <classes>
-      <class name="testCases.E2E_WorkFlow_Test">
+      <class name="testCases.CartPageTest">
         <methods>
           <include name="tearDown"/>
           <include name="setup"/>
-          <include name="testSearchAndAddProductToCart"/>
+          <include name="testCart"/>
         </methods>
-      </class> <!-- testCases.E2E_WorkFlow_Test -->
+      </class> <!-- testCases.CartPageTest -->
     </classes>
   </test> <!-- MyTest(failed) -->
 </suite> <!-- Failed suite [MySuite] -->
