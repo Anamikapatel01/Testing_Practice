@@ -2,15 +2,15 @@
 <testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-03-20T13:09:29 IST" name="MySuite" finished-at="2026-03-20T13:09:54 IST" duration-ms="25200">
+  <suite started-at="2026-03-20T16:12:42 IST" name="MySuite" finished-at="2026-03-20T16:13:48 IST" duration-ms="65825">
     <groups>
       <group name="Sanity">
-        <method signature="E2E_Test.allTest()[pri:0, instance:testCases.E2E_Test@74e52ef6]" name="allTest" class="testCases.E2E_Test"/>
+        <method signature="E2E_Test.allTest()[pri:0, instance:testCases.E2E_Test@1a677343]" name="allTest" class="testCases.E2E_Test"/>
       </group> <!-- Sanity -->
     </groups>
-    <test started-at="2026-03-20T13:09:29 IST" name="MyTest" finished-at="2026-03-20T13:09:54 IST" duration-ms="25200">
+    <test started-at="2026-03-20T16:12:42 IST" name="MyTest" finished-at="2026-03-20T16:13:48 IST" duration-ms="65825">
       <class name="testCases.E2E_Test">
-        <test-method is-config="true" signature="setup(java.lang.String,java.lang.String)[pri:0, instance:testCases.E2E_Test@74e52ef6]" started-at="2026-03-20T13:09:29 IST" name="setup" finished-at="2026-03-20T13:09:40 IST" duration-ms="10792" status="PASS">
+        <test-method is-config="true" signature="setup(java.lang.String,java.lang.String)[pri:0, instance:testCases.E2E_Test@1a677343]" started-at="2026-03-20T16:12:44 IST" name="setup" finished-at="2026-03-20T16:13:05 IST" duration-ms="20322" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -26,11 +26,11 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setup -->
-        <test-method signature="allTest()[pri:0, instance:testCases.E2E_Test@74e52ef6]" started-at="2026-03-20T13:09:40 IST" name="allTest" finished-at="2026-03-20T13:09:53 IST" duration-ms="13084" status="PASS">
+        <test-method signature="allTest()[pri:0, instance:testCases.E2E_Test@1a677343]" started-at="2026-03-20T16:13:05 IST" name="allTest" finished-at="2026-03-20T16:13:37 IST" duration-ms="31748" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- allTest -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:testCases.E2E_Test@74e52ef6]" started-at="2026-03-20T13:09:53 IST" name="tearDown" finished-at="2026-03-20T13:09:54 IST" duration-ms="605" status="PASS">
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:testCases.E2E_Test@1a677343]" started-at="2026-03-20T16:13:39 IST" name="tearDown" finished-at="2026-03-20T16:13:48 IST" duration-ms="8784" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
